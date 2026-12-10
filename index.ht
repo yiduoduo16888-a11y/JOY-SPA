@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOY SPA 專屬體驗禮遇</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Noto Sans TC", sans-serif;
+  background: #f7f1e6;
+  color: #55452f;
+}
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: #fffdf8;
+  border: 1px solid #d9c49b;
+  padding: 38px 25px;
+  text-align: center;
+  box-shadow: 0 8px 30px #8b754022;
+}
+.brand {
+  color: #a78a50;
+  letter-spacing: 6px;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+.line {
+  width: 45px;
+  height: 1px;
+  background: #c6a96c;
+  margin: 22px auto;
+}
+h1 {
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 2px;
+}
+p {
+  line-height: 1.9;
+  font-size: 14px;
+  color: #84765f;
+}
+button {
+  width: 100%;
+  border: 1px solid #b99b61;
+  background: #b99b61;
+  color: white;
+  padding: 15px;
+  margin-top: 15px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+button.secondary {
+  background: transparent;
+  color: #9b804e;
+}
+.service {
+  border: 1px solid #d9c49b;
+  padding: 20px 12px;
+  margin-top: 18px;
+  background: #fffaf0;
+}
+.service h2 {
+  font-size: 17px;
+  font-weight: 400;
+}
+.price {
+  color: #a1844e;
+  font-size: 25px;
+  margin: 12px 0;
+}
+.old {
+  text-decoration: line-through;
+  color: #aaa;
+  font-size: 13px;
+}
+.code {
+  font-size: 27px;
+  letter-spacing: 3px;
+  color: #9b804e;
+  padding: 18px 5px;
+  border: 1px dashed #c6a96c;
+  margin: 22px 0;
+}
+.hidden { display: none; }
+.small { font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+
+    <section id="page1">
+      <div class="brand">JOY SPA</div>
+      <div class="line"></div>
+      <h1>給自己一段美好的時光</h1>
+      <p>專屬女生的精緻 SPA 體驗<br>為您準備了一份專屬禮遇</p>
+      <div class="line"></div>
+      <p>兩款精選服務<br>邀請您享受片刻放鬆</p>
+      <button onclick="showPage(2)">立即查看專屬禮遇</button>
+      <p class="small">JOY SPA · 專屬女生的 SPA 空間</p>
+    </section>
+
+    <section id="page2" class="hidden">
+      <div class="brand">JOY SPA</div>
+      <div class="line"></div>
+      <h1>請選擇您想體驗的服務</h1>
+      <p>依照您的喜好，選擇一份專屬禮遇</p>
+
+      <div class="service">
+        <h2>經典全身樂活 SPA</h2>
+        <div class="old">原價 NT$3,000</div>
+        <div class="price">NT$999</div>
+        <button onclick="showCoupon('BODY')">選擇身體 SPA</button>
+      </div>
+
+      <div class="service">
+        <h2>80分鐘經典雪肌美顏保養</h2>
+        <div class="old">原價 NT$3,000</div>
+        <div class="price">NT$999</div>
+        <button class="secondary" onclick="showCoupon('FACE')">選擇臉部保養</button>
+      </div>
+    </section>
+
+    <section id="page3" class="hidden">
+      <div class="brand">JOY SPA</div>
+      <div class="line"></div>
+      <h1>您的專屬體驗禮遇</h1>
+      <p id="serviceName"></p>
+      <div class="code" id="couponCode"></div>
+      <div class="price">NT$999</div>
+      <p>請於預約時出示此優惠序號<br>並透過 LINE 私訊預約</p>
+      <div class="line"></div>
+      <p class="small">感謝您選擇 JOY SPA<br>期待為您帶來美好的體驗</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+function showPage(number) {
+  document.getElementById("page1").classList.add("hidden");
+  document.getElementById("page2").classList.add("hidden");
+  document.getElementById("page3").classList.add("hidden");
+  document.getElementById("page" + number).classList.remove("hidden");
+}
+
+function showCoupon(type) {
+  if (type === "BODY") {
+    document.getElementById("serviceName").textContent = "經典全身樂活 SPA";
+    document.getElementById("couponCode").textContent = "BODY001";
+  } else {
+    document.getElementById("serviceName").textContent = "80分鐘經典雪肌美顏保養";
+    document.getElementById("couponCode").textContent = "FACE001";
+  }
+  showPage(3);
+}
+</script>
+</body>
+</html>
