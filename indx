@@ -12,104 +12,109 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
     background: #f8eee9;
+    font-family: Arial, sans-serif;
+    color: #704629;
     text-align: center;
 }
 
 .page {
     display: none;
     min-height: 100vh;
-    padding: 20px;
-}
-
-.page.active {
-    display: flex;
+    padding: 16px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
+.page.active {
+    display: flex;
+}
+
 .poster {
     width: 100%;
-    max-width: 500px;
+    max-width: 760px;
     height: auto;
     display: block;
+    border-radius: 10px;
 }
 
 button {
-    width: 90%;
-    max-width: 400px;
-    padding: 18px;
-    margin: 12px auto;
+    width: 92%;
+    max-width: 520px;
+    padding: 16px;
+    margin: 10px auto;
     border: none;
     border-radius: 12px;
-    background: #a66b52;
+    background: #a66b32;
     color: white;
     font-size: 20px;
     cursor: pointer;
 }
 
-button:hover {
-    background: #80503d;
+.secondary {
+    background: #888;
 }
 
 .code {
     font-size: 36px;
     font-weight: bold;
-    color: #a66b52;
-    margin: 25px;
-}
-
-.copy {
-    background: #6b9274;
-}
-
-.back {
-    background: #888;
+    color: #a66b32;
+    margin: 24px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- 第一頁：首頁海報 -->
-<div id="page1" class="page active">
+<!-- 第一頁：首頁 -->
 
-    <img src="images/page1.jpeg" class="poster">
+<section id="page1" class="page active">
+
+    <img
+        src="S__30457863_0.jpg"
+        class="poster"
+        alt="JOY SPA 首頁海報"
+    >
 
     <button onclick="showPage(2)">
-        立即領取專屬優惠
+        立即領取專屬寵愛
     </button>
 
-</div>
+</section>
 
 
 <!-- 第二頁：選擇優惠 -->
-<div id="page2" class="page">
 
-    <img src="images/page2.jpeg" class="poster">
+<section id="page2" class="page">
+
+    <img
+        src="S__30457864_0.jpg"
+        class="poster"
+        alt="JOY SPA 優惠方案海報"
+    >
 
     <h2>請選擇您的優惠方案</h2>
 
     <button onclick="choosePlan('VIP999')">
-        身體按摩／臉部保養 $999
+        身體保養／臉部護理 $999
     </button>
 
     <button onclick="choosePlan('VIP1200')">
-        身體按摩／臉部保養 $1,200<br>
-        贈送岩盤浴一堂
+        身體保養／臉部護理 $1,200
+        （贈岩盤浴一堂）
     </button>
 
-    <button class="back" onclick="showPage(1)">
+    <button class="secondary" onclick="showPage(1)">
         返回首頁
     </button>
 
-</div>
+</section>
 
 
 <!-- 第三頁：領取序號 -->
-<div id="page3" class="page">
+
+<section id="page3" class="page">
 
     <h2>恭喜您領取成功！</h2>
 
@@ -117,17 +122,17 @@ button:hover {
 
     <div id="couponCode" class="code"></div>
 
-    <button class="copy" onclick="copyCode()">
+    <button onclick="copyCode()">
         複製優惠序號
     </button>
 
-    <p>請於預約時出示優惠序號</p>
+    <p>請於預約時出示優惠序號。</p>
 
-    <button class="back" onclick="showPage(1)">
+    <button class="secondary" onclick="showPage(1)">
         返回首頁
     </button>
 
-</div>
+</section>
 
 
 <script>
@@ -147,7 +152,7 @@ function showPage(number) {
 
 function choosePlan(code) {
 
-    document.getElementById("couponCode").innerText = code;
+    document.getElementById("couponCode").textContent = code;
 
     showPage(3);
 }
@@ -155,16 +160,19 @@ function choosePlan(code) {
 
 function copyCode() {
 
-    const code = document.getElementById("couponCode").innerText;
+    const code = document.getElementById("couponCode").textContent;
 
-    navigator.clipboard.writeText(code)
-        .then(() => {
-            alert("優惠序號已複製！");
-        })
-        .catch(() => {
-            alert("請手動複製序號：" + code);
-        });
+    if (navigator.clipboard && window.isSecureContext) {
 
+        navigator.clipboard.writeText(code)
+            .then(() => alert("優惠序號已複製！"))
+            .catch(() => alert("請手動複製：" + code));
+
+    } else {
+
+        alert("請手動複製優惠序號：" + code);
+
+    }
 }
 
 </script>
