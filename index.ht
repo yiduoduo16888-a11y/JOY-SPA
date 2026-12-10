@@ -1,51 +1,173 @@
-<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-<script>
-async function connectLINE() {
-  const page = document.getElementById("page1");
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOY SPA 優惠領取</title>
 
-  try {
-    await liff.init({
-      liffId: "2013107607-7BQ98ksv"
-    });
-
-    if (!liff.isLoggedIn()) {
-      liff.login();
-      return;
-    }
-
-    const profile = await liff.getProfile();
-
-    const status = document.createElement("p");
-    status.textContent = "LINE 已連線，您好，" + profile.displayName;
-    status.style.color = "#9b804e";
-    page.appendChild(status);
-
-  } catch (error) {
-    const status = document.createElement("p");
-    status.textContent = "LINE 連線失敗，請從 LINE 重新開啟優惠券。";
-    status.style.color = "#b00020";
-    page.appendChild(status);
-    console.error(error);
-  }
+<style>
+* {
+    box-sizing: border-box;
 }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8eee9;
+    text-align: center;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.poster {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    display: block;
+}
+
+button {
+    width: 90%;
+    max-width: 400px;
+    padding: 18px;
+    margin: 12px auto;
+    border: none;
+    border-radius: 12px;
+    background: #a66b52;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #80503d;
+}
+
+.code {
+    font-size: 36px;
+    font-weight: bold;
+    color: #a66b52;
+    margin: 25px;
+}
+
+.copy {
+    background: #6b9274;
+}
+
+.back {
+    background: #888;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 第一頁：首頁海報 -->
+<div id="page1" class="page active">
+
+    <img src="images/page1.jpeg" class="poster">
+
+    <button onclick="showPage(2)">
+        立即領取專屬優惠
+    </button>
+
+</div>
+
+
+<!-- 第二頁：選擇優惠 -->
+<div id="page2" class="page">
+
+    <img src="images/page2.jpeg" class="poster">
+
+    <h2>請選擇您的優惠方案</h2>
+
+    <button onclick="choosePlan('VIP999')">
+        身體按摩／臉部保養 $999
+    </button>
+
+    <button onclick="choosePlan('VIP1200')">
+        身體按摩／臉部保養 $1,200<br>
+        贈送岩盤浴一堂
+    </button>
+
+    <button class="back" onclick="showPage(1)">
+        返回首頁
+    </button>
+
+</div>
+
+
+<!-- 第三頁：領取序號 -->
+<div id="page3" class="page">
+
+    <h2>恭喜您領取成功！</h2>
+
+    <p>您的專屬優惠序號：</p>
+
+    <div id="couponCode" class="code"></div>
+
+    <button class="copy" onclick="copyCode()">
+        複製優惠序號
+    </button>
+
+    <p>請於預約時出示優惠序號</p>
+
+    <button class="back" onclick="showPage(1)">
+        返回首頁
+    </button>
+
+</div>
+
+
+<script>
 
 function showPage(number) {
-  document.getElementById("page1").classList.add("hidden");
-  document.getElementById("page2").classList.add("hidden");
-  document.getElementById("page3").classList.add("hidden");
-  document.getElementById("page" + number).classList.remove("hidden");
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById("page" + number)
+        .classList.add("active");
+
+    window.scrollTo(0, 0);
 }
 
-function showCoupon(type) {
-  if (type === "BODY") {
-    document.getElementById("serviceName").textContent = "經典全身樂活 SPA";
-    document.getElementById("couponCode").textContent = "BODY001";
-  } else {
-    document.getElementById("serviceName").textContent = "80分鐘經典雪肌美顏保養";
-    document.getElementById("couponCode").textContent = "FACE001";
-  }
-  showPage(3);
+
+function choosePlan(code) {
+
+    document.getElementById("couponCode").innerText = code;
+
+    showPage(3);
 }
 
-connectLINE();
+
+function copyCode() {
+
+    const code = document.getElementById("couponCode").innerText;
+
+    navigator.clipboard.writeText(code)
+        .then(() => {
+            alert("優惠序號已複製！");
+        })
+        .catch(() => {
+            alert("請手動複製序號：" + code);
+        });
+
+}
+
 </script>
+
+</body>
+</html>
